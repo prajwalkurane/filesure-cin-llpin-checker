@@ -77,6 +77,12 @@ export default function App() {
     return parts.join(' ')
   }
 
+  const resultsAnnouncement = validation.kind === 'empty'
+    ? 'Validation complete. No identifiers entered.'
+    : validation.kind === 'results'
+      ? `Validation complete. ${summary.total} identifiers processed: ${summary.valid} valid, ${summary.warnings} valid with warnings, ${summary.invalid} invalid, ${summary.duplicates} duplicate rows.`
+      : ''
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -120,6 +126,10 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {resultsAnnouncement}
+        </div>
 
         {validation.kind !== 'idle' && (
           <section className="results-section" aria-labelledby="results-heading">

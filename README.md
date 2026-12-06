@@ -1,46 +1,29 @@
 # FileSure CIN & LLPIN Checker
 
-A responsive React and Vite web application for format-checking Indian company CINs and LLPINs. It is designed for a one-person, client-side workflow: users paste one identifier per line and receive a clear validation result.
+Format-check Indian company CINs and LLPINs in a responsive, client-side app. Paste one identifier per line to see its format status and, for CINs, parsed listing status, state, incorporation year, and company category.
 
-## Features
+**Live app:** [filesure-cin-llpin-checker-kappa.vercel.app](https://filesure-cin-llpin-checker-kappa.vercel.app/)
 
-- Batch validation for up to 500 non-empty lines
-- CIN parsing for listing status, state/UT, incorporation year, and category code
-- LLPIN format validation using the assignment's conservative `AAA-1234` pattern
-- Case-insensitive duplicate detection
-- Exact length and segment error messages
-- Unknown state/category warnings
-- Responsive desktop table and mobile result cards
-- Working Validate, Clear, and Load Sample controls
-
-## Technology
-
-- React
-- Vite
-- JavaScript
-- Plain CSS
-- Node built-in test runner
+**Public repository:** [github.com/prajwalkurane/filesure-cin-llpin-checker](https://github.com/prajwalkurane/filesure-cin-llpin-checker)
 
 ## Run locally
+
+Requires Node.js and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
-
-## Production build
+Open the local URL printed by Vite. Run the tests and production build with:
 
 ```bash
+npm test
 npm run build
-npm run preview
 ```
-
-Deploy the generated `dist` directory to Vercel. No environment variables or secrets are required.
 
 ## Validation scope
 
-A structurally valid CIN follows the 21-character format `LU` + industry code + state code + year + category code + registration sequence. A valid LLPIN follows `AAA-1234` for this assignment.
+CIN format validation checks the 21-character structure: listing indicator, five-digit industry code, two-letter state code, four-digit incorporation year, three-letter category code, and six-digit registration sequence. LLPIN format validation checks the `AAA-1234` pattern. Batch input supports up to 500 non-empty lines.
 
-The tool does not call MCA or any other live registry. “Valid format” means that the identifier matches the implemented format rules and hard checks; it does not prove legal registration, existence, or current status.
+This app performs local format checks only. It does **not** verify live MCA registration, legal existence, or current company/LLP status.
